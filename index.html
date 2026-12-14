@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>步安 ｜ 跌倒偵測實驗室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5%;max-width:1150px;background:#f3f6f5;color:#123232;font:16px/1.6 system-ui,sans-serif}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ceddd9;padding-bottom:14px}b{letter-spacing:2px}small,footer,summary{color:#456462;font-size:14px}h1{font-size:clamp(23px,4vw,34px);margin:24px 0 14px}main{display:grid;grid-template-columns:2.35fr 1fr;gap:16px}section,aside{background:white;padding:15px;border-radius:19px;border:1px solid #dae6e3}figure{margin:0;position:relative;background:#10292c;color:#c5dfda;min-height:250px;border-radius:12px;overflow:hidden;display:grid;place-items:center}canvas{width:100%;max-height:65vh;object-fit:contain;display:block}#hint{position:absolute;text-align:center;padding:14px}button,label{background:#e7f1ef;color:#174d4a;padding:10px 14px;border:0;font:inherit;font-weight:600;border-radius:10px;cursor:pointer}nav{margin-top:12px;justify-content:flex-start}#start{background:#006e61;color:white}button:disabled{opacity:.5}video{width:1px;position:absolute;opacity:0;pointer-events:none}article{border-top:1px solid #e0ebe8;padding:12px 0}strong{font-size:21px;display:block}#status{padding:14px;background:#e6f4f1;border-radius:12px;margin:7px 0 16px}#status.red{background:#ffe2dc;color:#982308}footer{margin:18px 0}#msg{overflow-wrap:anywhere;font-size:14px;margin:10px 0 0}details{padding:8px 0}select{font:inherit;border:1px solid #b9ceca;background:white;border-radius:6px;padding:6px}summary{cursor:pointer}@media(max-width:720px){main{display:block}aside{margin-top:12px}body{padding:16px 3%}button,label{font-size:14px;padding:10px}figure{min-height:180px}}
+</style>
+<header><b>步安　/　POSE LAB</b><small>研究原型　·　本機分析</small></header>
+<h1>人體姿態與跌倒偵測</h1>
+<main><section><figure><canvas id="view" width="640" height="400"></canvas><div id="hint">請開啟攝影機或選擇影片<br><small style="color:#abd4cb">固定鏡頭，讓一個人的全身入鏡</small></div></figure>
+<video id="v" muted playsinline></video>
+<nav><button id="start">開啟攝影機</button><label>選擇影片<input id="file" type="file" accept="video/*" hidden></label><button id="stop">停止</button></nav>
+<nav><select id="facing" aria-label="鏡頭"><option value="environment">後鏡頭</option><option value="user">前鏡頭</option></select><button id="csv" disabled>下載 CSV</button></nav>
+<p id="msg" role="status">首次啟動需要下載約 50 MB 模型與程式。</p></section>
+<aside><small>即時判讀</small><strong id="status" role="status">等待影像</strong>
+<article><small>身體傾角（相對垂直）</small><strong id="angle">—</strong></article>
+<article><small>Transformer 跌倒分數</small><strong id="prob">—</strong><small>0–1，非實際機率</small></article>
+<article><small>YOLO 偵測區域</small><strong id="scene">—</strong></article>
+<article><small>可見關鍵點</small><strong id="points">—</strong></article></aside></main>
+<footer>影像在瀏覽器內處理。可能誤報或漏報，不會自動聯絡家屬或救援單位。</footer>
+<details><summary>如何解讀結果？</summary>藍綠色為骨架，黃色為沙發或床的偵測框。分數需要約兩秒連續且清楚的姿態資料。多人、遮擋或低幀率時請重新確認。傾角或分數不能單獨判斷跌倒。橫躺與家具重疊也無法證明安全。切換鏡頭後請重新開啟。影片按每秒 12 個時間點分析，處理可能較慢。CSV 僅保留最近 20,000 筆。</details>
+<script src="ort.wasm.min.js"></script><script src="network.js"></script><script src="app.js"></script></html>
